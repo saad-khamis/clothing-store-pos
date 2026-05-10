@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local data — not for source control
+inventory.db
+inventory.db-journal
+inventory.db-wal
+inventory.db-shm
+product_images/
+invoices/
