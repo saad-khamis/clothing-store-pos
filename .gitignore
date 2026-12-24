@@ -10,3 +10,9 @@ inventory.db-wal
 inventory.db-shm
 product_images/
 invoices/
+backups/
+app.log*
+self-test.txt
+build/
+dist/
+.pytest_cache/
