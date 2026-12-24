@@ -9,7 +9,9 @@ from typing import Iterable
 from fpdf import FPDF
 
 INVOICE_DIR_NAME = "invoices"
-STORE_NAME = "Clothing Store"
+FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+FONT = "PlexArabic"  # covers Arabic and Latin, so product names can be in either
+STORE_NAME = "4M Store"
 STORE_TAGLINE = "Thank you for your purchase!"
 
 
@@ -21,7 +23,7 @@ def invoices_dir() -> str:
 
 
 def _money(v: float) -> str:
-    return f"${v:,.2f}"
+    return f"{v:,.2f} EGP"
 
 
 def generate_invoice(
@@ -40,21 +42,24 @@ def generate_invoice(
 
     pdf = FPDF(orientation="P", unit="mm", format="A4")
     pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.add_font(FONT, "", os.path.join(FONT_DIR, "IBMPlexSansArabic-Regular.ttf"))
+    pdf.add_font(FONT, "B", os.path.join(FONT_DIR, "IBMPlexSansArabic-Bold.ttf"))
+    pdf.set_text_shaping(True)  # joins Arabic letters and orders them right to left
     pdf.add_page()
 
     # Header
-    pdf.set_font("Helvetica", "B", 22)
+    pdf.set_font(FONT, "B", 22)
     pdf.cell(0, 12, STORE_NAME, ln=True)
-    pdf.set_font("Helvetica", "", 10)
+    pdf.set_font(FONT, "", 10)
     pdf.set_text_color(110, 110, 110)
     pdf.cell(0, 6, STORE_TAGLINE, ln=True)
     pdf.set_text_color(0, 0, 0)
     pdf.ln(4)
 
     # Invoice meta
-    pdf.set_font("Helvetica", "B", 14)
+    pdf.set_font(FONT, "B", 14)
     pdf.cell(0, 8, "INVOICE", ln=True)
-    pdf.set_font("Helvetica", "", 10)
+    pdf.set_font(FONT, "", 10)
     pdf.cell(0, 6, f"Invoice No: INV-{sale_id:06d}", ln=True)
     pdf.cell(0, 6, f"Date: {created_at}", ln=True)
     pdf.ln(6)
@@ -62,7 +67,7 @@ def generate_invoice(
     # Table header
     pdf.set_fill_color(30, 41, 59)
     pdf.set_text_color(255, 255, 255)
-    pdf.set_font("Helvetica", "B", 10)
+    pdf.set_font(FONT, "B", 10)
     col_widths = [85, 25, 30, 20, 30]
     headers = ["Item", "Size", "Unit Price", "Qty", "Total"]
     for w, h in zip(col_widths, headers):
@@ -71,7 +76,7 @@ def generate_invoice(
 
     # Rows
     pdf.set_text_color(0, 0, 0)
-    pdf.set_font("Helvetica", "", 10)
+    pdf.set_font(FONT, "", 10)
     fill = False
     for it in items:
         line_total = it["unit_price"] * it["quantity"]
@@ -87,14 +92,14 @@ def generate_invoice(
 
     # Total
     pdf.ln(4)
-    pdf.set_font("Helvetica", "B", 12)
+    pdf.set_font(FONT, "B", 12)
     label_w = sum(col_widths[:-1])
     pdf.cell(label_w, 10, "TOTAL", align="R")
     pdf.cell(col_widths[-1], 10, _money(total), align="C")
     pdf.ln(14)
 
     # Footer
-    pdf.set_font("Helvetica", "I", 9)
+    pdf.set_font(FONT, "", 9)
     pdf.set_text_color(120, 120, 120)
     pdf.cell(0, 6, "This invoice was generated automatically by the offline POS.", ln=True, align="C")
 

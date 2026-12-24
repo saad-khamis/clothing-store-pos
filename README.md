@@ -9,7 +9,7 @@ A fully offline point-of-sale application for a clothing store. Built with **Pyt
 - **Sales screen** — products shown as cards with photos. Search and filter by category.
 - **Shopping cart** — add items, adjust quantities (+/−), or remove. Real-time total and stock checks.
 - **Checkout** — completing a sale automatically decrements stock in the database.
-- **PDF invoices** — every sale produces a PDF saved to `./invoices/`.
+- **PDF invoices** — every sale produces a PDF saved to `./invoices/`. Product names can be in Arabic or English, and prices are in EGP.
 - **Crash-safe** — SQLite is opened with WAL journaling and `synchronous = FULL`. Every change is committed immediately, so power loss or app close cannot corrupt data.
 
 ## Quick start
@@ -37,6 +37,7 @@ desktop-pos/
 ├── database.py             # SQLite layer (products, sales, sale_items)
 ├── image_utils.py          # Copy uploaded images into product_images/
 ├── invoice.py              # PDF invoice generator (fpdf2)
+├── fonts/                  # IBM Plex Sans Arabic (OFL), used in the invoices
 ├── ui/
 │   ├── add_product_dialog.py
 │   ├── inventory_screen.py

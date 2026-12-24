@@ -19,7 +19,7 @@ from ui.sales_screen import SalesScreen  # noqa: E402
 from ui.inventory_screen import InventoryScreen  # noqa: E402
 
 
-APP_TITLE = " M4 Store "
+APP_TITLE = "4M Store"
 
 
 class App(ctk.CTk):
