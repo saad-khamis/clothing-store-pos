@@ -73,7 +73,7 @@ class InventoryScreen(ctk.CTkFrame):
             ("category", "Category", 120, "w"),
             ("fabric", "Fabric", 110, "w"),
             ("size", "Size", 70, "center"),
-            ("price", "Price", 90, "e"),
+            ("price", "Price", 120, "e"),
             ("qty", "Qty", 70, "center"),
         ]:
             self.tree.heading(c, text=label)
@@ -99,7 +99,7 @@ class InventoryScreen(ctk.CTkFrame):
                 "", "end", iid=str(p["id"]),
                 values=(
                     p["id"], p["name"], p["category"], p["fabric"] or "—",
-                    p["size"], f"${p['price']:.2f}", p["quantity"],
+                    p["size"], f"{p['price']:.2f} EGP", p["quantity"],
                 ),
                 tags=(tag,) if tag else (),
             )

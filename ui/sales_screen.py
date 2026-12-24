@@ -100,7 +100,7 @@ class SalesScreen(ctk.CTkFrame):
         footer.grid_columnconfigure(0, weight=1)
 
         self.total_label = ctk.CTkLabel(
-            footer, text="Total: EGP 0.00", font=("Segoe UI", 20, "bold"), anchor="e"
+            footer, text="Total: 0.00 EGP", font=("Segoe UI", 20, "bold"), anchor="e"
         )
         self.total_label.grid(row=0, column=0, sticky="ew", pady=(0, 10))
 
@@ -170,7 +170,7 @@ class SalesScreen(ctk.CTkFrame):
         # Price + stock
         row = ctk.CTkFrame(card, fg_color="transparent")
         row.pack(fill="x", padx=10, pady=(2, 6))
-        ctk.CTkLabel(row, text=f"{p['price']:.2f}EGP", font=("Segoe UI", 14, "bold"), text_color="#0f172a").pack(side="left")
+        ctk.CTkLabel(row, text=f"{p['price']:.2f} EGP", font=("Segoe UI", 14, "bold"), text_color="#0f172a").pack(side="left")
         stock_color = "#dc2626" if out_of_stock else ("#f59e0b" if p["quantity"] < 5 else "#16a34a")
         stock_text = "Out of stock" if out_of_stock else f"{p['quantity']} in stock"
         ctk.CTkLabel(row, text=stock_text, text_color=stock_color, font=("Segoe UI", 10)).pack(side="right")
@@ -254,7 +254,7 @@ class SalesScreen(ctk.CTkFrame):
                 text_color="#94a3b8", font=("Segoe UI", 12), justify="center",
             ).pack(pady=40)
             self.cart_count_label.configure(text="0 items")
-            self.total_label.configure(text="Total: $0.00")
+            self.total_label.configure(text="Total: 0.00 EGP")
             self.checkout_btn.configure(state="disabled")
             return
 
@@ -290,7 +290,7 @@ class SalesScreen(ctk.CTkFrame):
             ctk.CTkLabel(ctrl, text=f"{line:.2f} EGP", anchor="e", font=("Segoe UI", 12, "bold")).pack(side="right")
 
         self.cart_count_label.configure(text=f"{count} item{'s' if count != 1 else ''}")
-        self.total_label.configure(text=f"Total: ${total:.2f}")
+        self.total_label.configure(text=f"Total: {total:.2f} EGP")
         self.checkout_btn.configure(state="normal")
 
     # ----------------------------------------------------------- checkout
@@ -302,7 +302,7 @@ class SalesScreen(ctk.CTkFrame):
 
         if not messagebox.askyesno(
             "Confirm sale",
-            f"Complete this sale?\n\nItems: {sum(i['quantity'] for i in items)}\nTotal: ${total:.2f}",
+            f"Complete this sale?\n\nItems: {sum(i['quantity'] for i in items)}\nTotal: {total:.2f} EGP",
             parent=self,
         ):
             return
